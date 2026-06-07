@@ -1,0 +1,575 @@
+cat > /mnt/user-data/outputs/ielts-speaking-plan-t3t5t7.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Speaking Plan T3/T5/T7 — Ngọc Bách</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14; --surface: #161921; --surface2: #1e2230; --border: #2a2f40;
+    --accent: #f4b942; --accent2: #e8734a; --accent3: #5bc4a8;
+    --text: #e8eaf0; --text-muted: #7a8099;
+    --p1: #5bc4a8; --p2: #f4b942; --p3: #e8734a; --done: #3a9e76;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  header {
+    background: linear-gradient(135deg, #0d0f14 0%, #1a1030 50%, #0d1520 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 24px 32px; text-align: center; position: relative; overflow: hidden;
+  }
+  header::before {
+    content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(244,185,66,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block; background: rgba(244,185,66,0.15); border: 1px solid rgba(244,185,66,0.4);
+    color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 52px); font-weight: 900;
+    line-height: 1.1; background: linear-gradient(135deg, #f4b942, #e8734a);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px;
+  }
+  .header-sub { color: var(--text-muted); font-size: 14px; }
+  .header-sub span { color: var(--accent3); font-weight: 600; }
+
+  .stats-bar {
+    display: flex; gap: 12px; padding: 16px 24px; background: var(--surface);
+    border-bottom: 1px solid var(--border); flex-wrap: wrap; justify-content: center;
+  }
+  .stat-chip {
+    display: flex; align-items: center; gap: 8px; background: var(--surface2);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; font-size: 13px;
+  }
+  .stat-chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-p1 { background: var(--p1); } .dot-p2 { background: var(--p2); }
+  .dot-p3 { background: var(--p3); } .dot-week { background: #a78bfa; }
+  .stat-chip strong { color: var(--text); } .stat-chip span { color: var(--text-muted); }
+
+  .controls {
+    display: flex; gap: 10px; padding: 16px 24px; flex-wrap: wrap; align-items: center;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px);
+  }
+  .filter-btn {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
+    padding: 7px 16px; border-radius: 6px; font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #000; }
+  .progress-wrap { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted); }
+  .progress-bar-outer { width: 140px; height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+  .progress-bar-inner { height: 100%; background: linear-gradient(90deg, var(--accent3), var(--accent)); border-radius: 3px; transition: width 0.4s; }
+  #progress-label { color: var(--accent); font-weight: 700; }
+
+  .main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+  .month-block { margin-bottom: 48px; }
+  .month-title {
+    font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--accent);
+    margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+  }
+  .month-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+
+  .week-block { margin-bottom: 24px; }
+  .week-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .week-label {
+    background: linear-gradient(135deg, #a78bfa22, #a78bfa11); border: 1px solid #a78bfa44;
+    color: #a78bfa; font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 4px;
+  }
+  .week-dates { color: var(--text-muted); font-size: 12px; }
+
+  .days-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+
+  .day-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; transition: all 0.25s; position: relative;
+  }
+  .day-card:hover { border-color: rgba(244,185,66,0.3); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+  .day-card.completed { opacity: 0.7; border-color: var(--done); }
+  .day-card.completed .day-header { background: rgba(58,158,118,0.15); }
+
+  .day-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--surface2); border-bottom: 1px solid var(--border); cursor: pointer; }
+  .day-info { display: flex; align-items: center; gap: 10px; }
+  .day-num { font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1; }
+  .day-meta { display: flex; flex-direction: column; }
+  .day-name { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+  .day-date { font-size: 12px; color: var(--text); font-weight: 500; }
+
+  .done-btn {
+    background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--text-muted);
+    font-size: 11px; font-weight: 600; padding: 5px 10px; cursor: pointer; font-family: inherit;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .done-btn:hover { border-color: var(--done); color: var(--done); }
+  .day-card.completed .done-btn { background: var(--done); border-color: var(--done); color: #fff; }
+
+  .day-body { padding: 14px 16px; }
+  .task { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+  .task:last-child { margin-bottom: 0; }
+  .task-badge { flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; margin-top: 1px; }
+  .badge-p1 { background: rgba(91,196,168,0.15); color: var(--p1); border: 1px solid rgba(91,196,168,0.3); }
+  .badge-p2 { background: rgba(244,185,66,0.15); color: var(--p2); border: 1px solid rgba(244,185,66,0.3); }
+  .badge-p3 { background: rgba(232,115,74,0.15); color: var(--p3); border: 1px solid rgba(232,115,74,0.3); }
+  .badge-review { background: rgba(167,139,250,0.15); color: #a78bfa; border: 1px solid rgba(167,139,250,0.3); }
+  .task-text { font-size: 13px; line-height: 1.5; color: var(--text); }
+  .task-text strong { color: var(--accent); }
+  .task-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .legend { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
+  .legend-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+
+  .tip-box {
+    background: linear-gradient(135deg, rgba(244,185,66,0.08), rgba(232,115,74,0.08));
+    border: 1px solid rgba(244,185,66,0.25); border-radius: 10px; padding: 16px 20px; margin-bottom: 32px;
+    font-size: 13px; line-height: 1.7; color: var(--text-muted);
+  }
+  .tip-box h3 { color: var(--accent); font-size: 13px; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; text-transform: uppercase; }
+  .tip-box ul { padding-left: 18px; }
+  .tip-box li { margin-bottom: 4px; }
+  .tip-box strong { color: var(--text); }
+
+  .month-block.hidden { display: none; }
+
+  @media (max-width: 600px) {
+    .days-grid { grid-template-columns: 1fr; }
+    .progress-wrap { display: none; }
+    .controls { gap: 6px; }
+    .filter-btn { font-size: 11px; padding: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">📚 IELTS Speaking — Lịch Thứ 3 · Thứ 5 · Thứ 7</div>
+  <h1>Study Plan 6–8/2026</h1>
+  <p class="header-sub">02/06 → 31/08/2026 &nbsp;·&nbsp; By <span>Ngọc Bách</span> &nbsp;·&nbsp; <span>41 buổi học · Chỉ T3, T5, T7</span></p>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-chip"><span class="dot dot-p1"></span><strong>Part 1</strong><span>32 chủ đề</span></div>
+  <div class="stat-chip"><span class="dot dot-p2"></span><strong>Part 2</strong><span>62 cue cards</span></div>
+  <div class="stat-chip"><span class="dot dot-p3"></span><strong>Part 3</strong><span>Luyện phân tích</span></div>
+  <div class="stat-chip"><span class="dot dot-week"></span><strong>Mock Test</strong><span>Mỗi Thứ 7</span></div>
+</div>
+
+<div class="controls">
+  <button class="filter-btn active" onclick="filterMonth('all', this)">Tất cả</button>
+  <button class="filter-btn" onclick="filterMonth('june', this)">Tháng 6</button>
+  <button class="filter-btn" onclick="filterMonth('july', this)">Tháng 7</button>
+  <button class="filter-btn" onclick="filterMonth('aug', this)">Tháng 8</button>
+  <div class="progress-wrap">
+    <span>Hoàn thành:</span>
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+    <span id="progress-label">0%</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="tip-box">
+    <h3>💡 Hướng dẫn sử dụng plan</h3>
+    <ul>
+      <li><strong>Thứ 3 & Thứ 5:</strong> Luyện Part 1 (build vocab + fluency) + Part 2 (cue card + brainstorm) + Part 3 (phân tích sâu).</li>
+      <li><strong>Thứ 7:</strong> Mock test + Ôn tập — ghi âm, tự chấm, xây idea bank, học collocations.</li>
+      <li><strong>Mỗi chủ đề Part 2:</strong> Brainstorm 3 ý chính → nói thử 1 phút → nói lại có cấu trúc → luyện Part 3 liên quan.</li>
+      <li>Nhấn <strong>✓ Xong</strong> để đánh dấu hoàn thành từng ngày.</li>
+    </ul>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-badge badge-p1">P1</span> Part 1 – Câu hỏi đời thường</div>
+    <div class="legend-item"><span class="legend-badge badge-p2">P2</span> Part 2 – Cue card luyện nói dài</div>
+    <div class="legend-item"><span class="legend-badge badge-p3">P3</span> Part 3 – Câu hỏi phân tích</div>
+    <div class="legend-item"><span class="legend-badge badge-review">REV</span> Review & Mock Test</div>
+  </div>
+
+  <!-- ======== THÁNG 6 ======== -->
+  <div class="month-block" id="month-june">
+    <div class="month-title">Tháng 6 / 2026</div>
+
+    <div class="week-block">
+      <div class="week-header"><span class="week-label">Tuần 1</span><span class="week-dates">02 – 07/06</span></div>
+      <div class="days-grid">
+
+        <div class="day-card" id="d-0603"><div class="day-header" onclick="toggleCard('d-0603')"><div class="day-info"><div class="day-num">03</div><div class="day-meta"><span class="day-name">Thứ Ba</span><span class="day-date">03/06/2026</span></div></div><button class="done-btn" onclick="markDone('d-0603',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1"></span><div class="task-text"><strong>Khởi động — Compulsory frames</strong><div class="task-sub">Where you live + Work/Study — 2 frame bắt buộc. Luyện trả lời tự nhiên, thêm detail. Vocab: cuisine, culinary, domestic/wild.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a special cake you received</strong><div class="task-sub">Brainstorm: dịp đặc biệt, ai tặng, ý nghĩa cảm xúc. Nói 1–2 phút.</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Special food & cooking at home</strong><div class="task-sub">Luyện 4 câu Part 3 liên quan food & occasions.</div></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0605"><div class="day-header" onclick="toggleCard('d-0605')"><div class="day-info"><div class="day-num">05</div><div class="day-meta"><span class="day-name">Thứ Năm</span><span class="day-date">05/06/2026</span></div></div><button class="done-btn" onclick="markDone('d-0605',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Food + Pets & Animals / Typing + Morning Routine</strong><div class="task-sub">Vocab: cuisine, domestic/wild habitat. Luyện: I tend to / I usually / What I do is... Trả lời 4 câu mỗi topic.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a time you had a problem with an electronic device</strong><div class="task-sub">Focus: past narrative (when, suddenly, eventually). Nói 1.5–2 phút.</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Impact of electronic devices + buying new tech</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0607"><div class="day-header" onclick="toggleCard('d-0607')"><div class="day-info"><div class="day-num">07</div><div class="day-meta"><span class="day-name">Thứ Bảy</span><span class="day-date">07/06/2026</span></div></div><button class="done-btn" onclick="markDone('d-0607',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Mock Test #1 + Ôn tuần 1</strong><div class="task-sub">Full test: Where you live / Describe a cake / Smiling occasion. Ghi âm → nghe lại → sửa lỗi. Nhóm lại ideas: Food, Electronic, TV, Building, Boring place. Học 10 collocations mới.</div></div></div>
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Gifts + Team Sport / Building + Travelling/Scenery</strong><div class="task-sub">Vocab: thoughtful, sentimental, teamwork; architecture, skyline, panoramic. Luyện 4 câu mỗi topic.</div></div></div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header"><span class="week-label">Tuần 2</span><span class="week-dates">10 – 14/06</span></div>
+      <div class="days-grid">
+
+        <div class="day-card" id="d-0610"><div class="day-header" onclick="toggleCard('d-0610')"><div class="day-info"><div class="day-num">10</div><div class="day-meta"><span class="day-name">Thứ Ba</span><span class="day-date">10/06/2026</span></div></div><button class="done-btn" onclick="markDone('d-0610',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Singing + Music / Watch + Parks & Gardens</strong><div class="task-sub">Vocab: melody, lyrics, uplifting, genre, rhythm. Luyện 5 câu mỗi topic.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe an event with music you didn't like</strong><div class="task-sub">Luyện cách express politely về âm nhạc không phù hợp.</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Music events, music education, music & exercise</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0612"><div class="day-header" onclick="toggleCard('d-0612')"><div class="day-info"><div class="day-num">12</div><div class="day-meta"><span class="day-name">Thứ Năm</span><span class="day-date">12/06/2026</span></div></div><button class="done-btn" onclick="markDone('d-0612',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Tidiness + Headphones / Websites + Telling Jokes</strong></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a friend from childhood</strong><div class="task-sub">Focus: personality description + shared memories + why memorable.</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Childhood friendship, social media vs face-to-face, technology & friendship</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0614"><div class="day-header" onclick="toggleCard('d-0614')"><div class="day-info"><div class="day-num">14</div><div class="day-meta"><span class="day-name">Thứ Bảy</span><span class="day-date">14/06/2026</span></div></div><button class="done-btn" onclick="markDone('d-0614',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Mock Test #2 + Ôn nhóm NGƯỜI</strong><div class="task-sub">Full test: Music / Decision / Childhood friend. Tổng hợp ideas: helpful person, planner, language learner, childhood friend. Học collocations mới.</div></div></div>
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Science + Teachers / Free time activities + Memory</strong></div></div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header"><span class="week-label">Tuần 3</span><span class="week-dates">17 – 21/06</span></div>
+      <div class="days-grid">
+
+        <div class="day-card" id="d-0617"><div class="day-header" onclick="toggleCard('d-0617')"><div class="day-info"><div class="day-num">17</div><div class="day-meta"><span class="day-name">Thứ Ba</span><span class="day-date">17/06/2026</span></div></div><button class="done-btn" onclick="markDone('d-0617',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Social Media + Cars / Clothes + Shopping</strong></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a city you enjoyed visiting</strong><div class="task-sub">Luyện mô tả: vị trí, đặc điểm, trải nghiệm, lý do ấn tượng.</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Big cities: facilities, suitability, advantages of living there</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0619"><div class="day-header" onclick="toggleCard('d-0619')"><div class="day-info"><div class="day-num">19</div><div class="day-meta"><span class="day-name">Thứ Năm</span><span class="day-date">19/06/2026</span></div></div><button class="done-btn" onclick="markDone('d-0619',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Space Travel + Feeling bored / Dream & Ambition + Talking to elderly</strong></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a person who likes to look after the natural world</strong><div class="task-sub">Vocab: environmentalist, conservation, sustainable, ecological.</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Environment protection: laws, rewards vs punishment, children & nature</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0621"><div class="day-header" onclick="toggleCard('d-0621')"><div class="day-info"><div class="day-num">21</div><div class="day-meta"><span class="day-name">Thứ Bảy</span><span class="day-date">21/06/2026</span></div></div><button class="done-btn" onclick="markDone('d-0621',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Mock Test #3 + Ôn nhóm ĐỊA ĐIỂM</strong><div class="task-sub">Full test: Social media / City visited / Environment person. Tổng hợp ideas: city, boring place, quiet place, home to visit, far-away place.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a short-term job in a foreign country + Describe a home you like to visit</strong><div class="task-sub">Luyện 2 cue card nhanh — brainstorm 5 phút, nói 1.5 phút mỗi topic.</div></div></div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header"><span class="week-label">Tuần 4</span><span class="week-dates">24 – 28/06</span></div>
+      <div class="days-grid">
+
+        <div class="day-card" id="d-0624"><div class="day-header" onclick="toggleCard('d-0624')"><div class="day-info"><div class="day-num">24</div><div class="day-meta"><span class="day-name">Thứ Ba</span><span class="day-date">24/06/2026</span></div></div><button class="done-btn" onclick="markDone('d-0624',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>The area you live in + Life stages / The city you live in + Reading</strong></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a person who often helps others</strong></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Helping: household chores, community service, new job help, AI replacing jobs</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0626"><div class="day-header" onclick="toggleCard('d-0626')"><div class="day-info"><div class="day-num">26</div><div class="day-meta"><span class="day-name">Thứ Năm</span><span class="day-date">26/06/2026</span></div></div><button class="done-btn" onclick="markDone('d-0626',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Old buildings + History / Films/Cinemas + Day off</strong></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a friend who learned something without a teacher</strong><div class="task-sub">Vocab: self-taught, autodidact, resourceful. Cấu trúc: context → advice → reaction → outcome.</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Lifelong learning, fun teaching, too many subjects, employee training</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0628"><div class="day-header" onclick="toggleCard('d-0628')"><div class="day-info"><div class="day-num">28</div><div class="day-meta"><span class="day-name">Thứ Bảy</span><span class="day-date">28/06/2026</span></div></div><button class="done-btn" onclick="markDone('d-0628',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Mock Test #4 + Ôn nhóm TRẢI NGHIỆM</strong><div class="task-sub">Full test: Helping person / Self-taught friend / App. Tổng hợp ideas: imagination, got up early, encouraged someone, smiling, proud moment. Linking words: furthermore, in contrast, this suggests that...</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe an app or program on your phone / Describe a piece of technology (not a phone)</strong><div class="task-sub">Luyện 2 cue card nhanh — apps: popular in VN, old vs young users, parental limits.</div></div></div>
+        </div></div>
+
+      </div>
+    </div>
+
+  </div><!-- end month june -->
+
+  <!-- ======== THÁNG 7 ======== -->
+  <div class="month-block" id="month-july">
+    <div class="month-title">Tháng 7 / 2026</div>
+
+    <div class="week-block">
+      <div class="week-header"><span class="week-label">Tuần 5</span><span class="week-dates">01 – 05/07</span></div>
+      <div class="days-grid">
+
+        <div class="day-card" id="d-0701"><div class="day-header" onclick="toggleCard('d-0701')"><div class="day-info"><div class="day-num">01</div><div class="day-meta"><span class="day-name">Thứ Ba</span><span class="day-date">01/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0701',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>View + Shopping / Singing + Science</strong></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a person who makes plans a lot</strong><div class="task-sub">Vocab: meticulous, forward-thinking, prioritize, contingency.</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Planning ahead, children's career plans, choosing a college major</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0703"><div class="day-header" onclick="toggleCard('d-0703')"><div class="day-info"><div class="day-num">03</div><div class="day-meta"><span class="day-name">Thứ Năm</span><span class="day-date">03/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0703',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Childhood activities + Building / Hometown (deep dive)</strong><div class="task-sub">Luyện đủ 12 câu hometown: lịch sử, văn hóa, điểm nổi bật, giới trẻ.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a movie you watched and enjoyed</strong></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Movie types in Vietnam, cinema vs home, actor skills, famous actors</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0705"><div class="day-header" onclick="toggleCard('d-0705')"><div class="day-info"><div class="day-num">05</div><div class="day-meta"><span class="day-name">Thứ Bảy</span><span class="day-date">05/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0705',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Mock Test #5 + Ôn nhóm ĐỒ VẬT & QUYẾT ĐỊNH</strong><div class="task-sub">Full test: Building / Movie / Expensive item. Tổng hợp ideas: technology, app, item spent, cake, family heirloom. Luyện Part 3 depth — phát triển ý ít nhất 3–4 câu mỗi trả lời.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe something you can't live without (not phone) + Describe an item you spent more than expected on</strong></div></div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header"><span class="week-label">Tuần 6</span><span class="week-dates">08 – 12/07</span></div>
+      <div class="days-grid">
+
+        <div class="day-card" id="d-0708"><div class="day-header" onclick="toggleCard('d-0708')"><div class="day-info"><div class="day-num">08</div><div class="day-meta"><span class="day-name">Thứ Ba</span><span class="day-date">08/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0708',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Teachers + Social Media / Dreams (ngủ) + Mirrors</strong></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a time you felt proud of a family member</strong></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Pride: children's behavior, rewards, adults being proud</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0710"><div class="day-header" onclick="toggleCard('d-0710')"><div class="day-info"><div class="day-num">10</div><div class="day-meta"><span class="day-name">Thứ Năm</span><span class="day-date">10/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0710',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Gifts + The city you live in / Reading + Walking</strong></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a person who solved a problem in a smart way</strong></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Smart children, talent development, born smart vs learned, society needs different talents</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0712"><div class="day-header" onclick="toggleCard('d-0712')"><div class="day-info"><div class="day-num">12</div><div class="day-meta"><span class="day-name">Thứ Bảy</span><span class="day-date">12/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0712',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Mock Test #6 + Ôn nhóm BUSINESS & WORK</strong><div class="task-sub">Full test: Proud of family / No phone / Encourage someone. Tổng hợp: perfect job, short-term abroad, successful business person, medical career. Chú ý pronunciation & stress.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe an occasion when many people were smiling + Describe when you weren't allowed to use your phone</strong></div></div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header"><span class="week-label">Tuần 7</span><span class="week-dates">15 – 19/07</span></div>
+      <div class="days-grid">
+
+        <div class="day-card" id="d-0715"><div class="day-header" onclick="toggleCard('d-0715')"><div class="day-info"><div class="day-num">15</div><div class="day-meta"><span class="day-name">Thứ Ba</span><span class="day-date">15/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0715',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Clothing + Dream & Ambition / Headphones + Websites</strong></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a time you encouraged someone</strong><div class="task-sub">Luyện persuasion: "I tried to convince her by...", "Eventually she came around..."</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Encouragement: parents, employers, leaders, persuasion</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0717"><div class="day-header" onclick="toggleCard('d-0717')"><div class="day-info"><div class="day-num">17</div><div class="day-meta"><span class="day-name">Thứ Năm</span><span class="day-date">17/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0717',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Mirrors + Hometown / Social Media + Cars</strong></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a time you gave advice to others + Describe a time you used your imagination</strong><div class="task-sub">Cấu trúc: context → advice → reaction → outcome. Luyện 2 cue card trong 1 buổi.</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Advice giving + Imagination: adults, scientists, jobs needing creativity</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0719"><div class="day-header" onclick="toggleCard('d-0719')"><div class="day-info"><div class="day-num">19</div><div class="day-meta"><span class="day-name">Thứ Bảy</span><span class="day-date">19/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0719',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Mock Test #7 + Tổng kết tháng 6</strong><div class="task-sub">Full test: Favourite city / Changed plan / New law. Liệt kê 5 topic yếu nhất → luyện lại. Viết 20 collocations đã học. Advanced vocab: it stands to reason, by and large, on the whole.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe your favourite city + Describe a new law you'd like to introduce</strong><div class="task-sub">Topic luật gợi ý: môi trường, giao thông, điện thoại nơi công cộng.</div></div></div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header"><span class="week-label">Tuần 8</span><span class="week-dates">22 – 26/07</span></div>
+      <div class="days-grid">
+
+        <div class="day-card" id="d-0722"><div class="day-header" onclick="toggleCard('d-0722')"><div class="day-info"><div class="day-num">22</div><div class="day-meta"><span class="day-name">Thứ Ba</span><span class="day-date">22/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0722',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Morning time + Day off / Sport teams + Pets & Animals</strong></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a plan you changed recently + Describe a person who loves growing plants</strong><div class="task-sub">Luyện talk about flexibility, unexpected events, adapting. Gardening: benefits, popularity among young.</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Changing plans, parents planning for children, technology & planning</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0724"><div class="day-header" onclick="toggleCard('d-0724')"><div class="day-info"><div class="day-num">24</div><div class="day-meta"><span class="day-name">Thứ Năm</span><span class="day-date">24/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0724',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Home & Accommodation (full review)</strong><div class="task-sub">Luyện tất cả 15 câu trong frame Home & Accommodation. Work/Study compulsory frame — deep practice.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a perfect job you'd like to have + Describe a time you got up early</strong></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Dream jobs, salary vs passion. Waking early: habits, health, jobs, sleeping habits young vs old</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0726"><div class="day-header" onclick="toggleCard('d-0726')"><div class="day-info"><div class="day-num">26</div><div class="day-meta"><span class="day-name">Thứ Bảy</span><span class="day-date">26/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0726',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Mock Test #8 + Ôn nhóm SOCIETY & CULTURE</strong><div class="task-sub">Full test: Perfect job / Drawing child / Famous person. Tổng hợp: law, environment, tradition, local news, advertisement. Part 3: "The way I see it...", "From my perspective...", "It could be argued that..."</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a child who loves drawing + Describe a famous person you'd like to meet</strong><div class="task-sub">Vocab: artistically talented, doodle, sketch, canvas, creativity.</div></div></div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header"><span class="week-label">Tuần 9</span><span class="week-dates">29 – 31/07</span></div>
+      <div class="days-grid">
+
+        <div class="day-card" id="d-0729"><div class="day-header" onclick="toggleCard('d-0729')"><div class="day-info"><div class="day-num">29</div><div class="day-meta"><span class="day-name">Thứ Ba</span><span class="day-date">29/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0729',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>History + Old buildings / Jokes & Comedies + Films</strong></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a bicycle/motorcycle/car trip you'd like to go</strong></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Vehicle popularity, air pollution, transport systems urban vs rural</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0731"><div class="day-header" onclick="toggleCard('d-0731')"><div class="day-info"><div class="day-num">31</div><div class="day-meta"><span class="day-name">Thứ Năm</span><span class="day-date">31/07/2026</span></div></div><button class="done-btn" onclick="markDone('d-0731',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Tidiness + Music / Food + Pets (revision)</strong></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a time you worked in a group + Describe a live sports event you watched</strong><div class="task-sub">Vocab: collaborate, coordinate, delegate, consensus. Watching sports: live vs TV, sports events benefit cities.</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Solo vs group work, leadership, group tasks at school</strong></div></div>
+        </div></div>
+
+      </div>
+    </div>
+
+  </div><!-- end month july -->
+
+  <!-- ======== THÁNG 8 ======== -->
+  <div class="month-block" id="month-aug">
+    <div class="month-title">Tháng 8 / 2026 — Sprint cuối</div>
+
+    <div class="week-block">
+      <div class="week-header"><span class="week-label">Tuần 10</span><span class="week-dates">01 – 08/08</span></div>
+      <div class="days-grid">
+
+        <div class="day-card" id="d-0801"><div class="day-header" onclick="toggleCard('d-0801')"><div class="day-info"><div class="day-num">01</div><div class="day-meta"><span class="day-name">Thứ Bảy</span><span class="day-date">01/08/2026</span></div></div><button class="done-btn" onclick="markDone('d-0801',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Mock Test #9 — Full simulation + Ôn EXTRA TOPICS</strong><div class="task-sub">Full test: Working in group / Family heirloom / Special food. Ôn nhóm Extra P2 #48–62: Wild animal / Exciting first activity / Waiting / Electricity off / Far-away place / Tradition / Broken thing. Luyện coherence & cohesion.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a successful business person + Describe something important kept in your family</strong><div class="task-sub">Heirloom, antique, sentimental value, passed down.</div></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0805"><div class="day-header" onclick="toggleCard('d-0805')"><div class="day-info"><div class="day-num">05</div><div class="day-meta"><span class="day-name">Thứ Ba</span><span class="day-date">05/08/2026</span></div></div><button class="done-btn" onclick="markDone('d-0805',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>ÔN TOÀN BỘ Part 1 — Nhóm 1</strong><div class="task-sub">Food / Pets / Typing / Morning / Gifts / Team sport / Building / Travelling / Free time / Memory.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a person who chose a medical career + Describe a place you've travelled to and would recommend</strong></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Medical field: respect, qualities, stress, salaries. Holiday destinations in Vietnam, ideal holiday length.</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0807"><div class="day-header" onclick="toggleCard('d-0807')"><div class="day-info"><div class="day-num">07</div><div class="day-meta"><span class="day-name">Thứ Năm</span><span class="day-date">07/08/2026</span></div></div><button class="done-btn" onclick="markDone('d-0807',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>ÔN Part 1 — Nhóm 2</strong><div class="task-sub">Singing / Music / Watch / Parks / Tidiness / Headphones / Websites / Jokes / Science / Teachers.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a challenging technological problem you faced + Describe a person good at learning languages</strong><div class="task-sub">Kết nối với AI topics. Language learning ability, English at work, children vs adults.</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>AI: advantages, disadvantages, student reliance, teachers' role</strong></div></div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header"><span class="week-label">Tuần 11</span><span class="week-dates">08 – 15/08</span></div>
+      <div class="days-grid">
+
+        <div class="day-card" id="d-0808"><div class="day-header" onclick="toggleCard('d-0808')"><div class="day-info"><div class="day-num">08</div><div class="day-meta"><span class="day-name">Thứ Bảy</span><span class="day-date">08/08/2026</span></div></div><button class="done-btn" onclick="markDone('d-0808',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Mock Test #10 + Ôn Part 1 Nhóm 3</strong><div class="task-sub">Full test: Medical career / Travel recommendation / Tech problem. Tập trả lời spontaneously. Ôn: Social Media / Cars / Clothes / Shopping / Space / Bored / Dreams + Compulsory frames.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Describe a person who works in a successful company + Describe an advertisement with a famous person</strong></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0812"><div class="day-header" onclick="toggleCard('d-0812')"><div class="day-info"><div class="day-num">12</div><div class="day-meta"><span class="day-name">Thứ Ba</span><span class="day-date">12/08/2026</span></div></div><button class="done-btn" onclick="markDone('d-0812',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Intensive Part 3 — Chủ đề XÃ HỘI + CÔNG NGHỆ</strong><div class="task-sub">Environment protection / Government laws / Technology's role / Community service / Education system. AI / Social media / Online vs offline / Advertising / Apps.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Speed drill — 4 cue cards</strong><div class="task-sub">Smiling / Changed opinion / Interesting video / Story with animal. Brainstorm 2 phút → nói 1.5 phút mỗi cue card.</div></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0814"><div class="day-header" onclick="toggleCard('d-0814')"><div class="day-info"><div class="day-num">14</div><div class="day-meta"><span class="day-name">Thứ Năm</span><span class="day-date">14/08/2026</span></div></div><button class="done-btn" onclick="markDone('d-0814',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Intensive Part 3 — CON NGƯỜI & KINH TẾ</strong><div class="task-sub">Friendship / Decision-making / Ambition / Leadership. Business success/failure / International work / Dream jobs / Salary vs passion / Entrepreneurship.</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Speed drill — 4 cue cards</strong><div class="task-sub">Person didn't reply / Place to live abroad / Local news / Ambitious person.</div></div></div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header"><span class="week-label">Tuần 12</span><span class="week-dates">15 – 22/08</span></div>
+      <div class="days-grid">
+
+        <div class="day-card" id="d-0815"><div class="day-header" onclick="toggleCard('d-0815')"><div class="day-info"><div class="day-num">15</div><div class="day-meta"><span class="day-name">Thứ Bảy</span><span class="day-date">15/08/2026</span></div></div><button class="done-btn" onclick="markDone('d-0815',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Mock Test #11 + Phân tích điểm yếu Vocabulary</strong><div class="task-sub">Full simulation nghiêm túc. Ghi âm, tự chấm band score. Học 30 advanced collocations chủ đề yếu. Luyện dùng trong câu hoàn chỉnh.</div></div></div>
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Intensive Part 3 — VĂN HÓA & GIÁO DỤC</strong><div class="task-sub">Tourism effects / City character / Historical vs modern cities / Traditions. Schools / Children learning / Self-study / Language learning.</div></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0819"><div class="day-header" onclick="toggleCard('d-0819')"><div class="day-info"><div class="day-num">19</div><div class="day-meta"><span class="day-name">Thứ Ba</span><span class="day-date">19/08/2026</span></div></div><button class="done-btn" onclick="markDone('d-0819',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Luyện Grammatical Range + Pronunciation</strong><div class="task-sub">Luyện dùng: conditionals, passive voice, relative clauses, perfect tenses. Shadowing 15 phút. Luyện stress, intonation, connected speech (BBC Learning English / IELTS podcast).</div></div></div>
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Final drill — TOP 10 cue cards dễ gặp nhất</strong><div class="task-sub">Proud of family / Childhood friend / Interesting city / App / Movie / Decision / Special food / Person who helps / Advertisement / Technology.</div></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0821"><div class="day-header" onclick="toggleCard('d-0821')"><div class="day-info"><div class="day-num">21</div><div class="day-meta"><span class="day-name">Thứ Năm</span><span class="day-date">21/08/2026</span></div></div><button class="done-btn" onclick="markDone('d-0821',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p2">P2</span><div class="task-text"><strong>Final drill — 10 cue cards tiếp theo</strong><div class="task-sub">Imagination / No phone / Building / Language learner / Planning person / Smiling / Trip / Early morning / Perfect job / Encouragement.</div></div></div>
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Ôn Part 1 yếu nhất</strong><div class="task-sub">Chọn 5 topic chưa tự tin → luyện 5 câu/topic, ghi âm, nghe lại.</div></div></div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <div class="week-block">
+      <div class="week-header"><span class="week-label">Tuần 13 — Về đích</span><span class="week-dates">22 – 31/08</span></div>
+      <div class="days-grid">
+
+        <div class="day-card" id="d-0822"><div class="day-header" onclick="toggleCard('d-0822')"><div class="day-info"><div class="day-num">22</div><div class="day-meta"><span class="day-name">Thứ Bảy</span><span class="day-date">22/08/2026</span></div></div><button class="done-btn" onclick="markDone('d-0822',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Mock Test #12 — Stress-test + Drill Extra cue cards</strong><div class="task-sub">Full simulation: ngồi im, timer, không dừng. Random 3 topic P1 + 1 cue card P2 + P3. Drill P2 #48–62 còn lại: Animal story / Person didn't reply / Successful achievement / Environment law / Important decision / Local news / Waiting / Broken thing / Traditional product.</div></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0826"><div class="day-header" onclick="toggleCard('d-0826')"><div class="day-info"><div class="day-num">26</div><div class="day-meta"><span class="day-name">Thứ Ba</span><span class="day-date">26/08/2026</span></div></div><button class="done-btn" onclick="markDone('d-0826',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-p3">P3</span><div class="task-text"><strong>Part 3 Express — 20 câu trong 30 phút</strong><div class="task-sub">Random từ toàn bộ Part 3. Mỗi câu trả lời 1–1.5 phút. Không dừng, không nghĩ quá lâu.</div></div></div>
+          <div class="task"><span class="task-badge badge-p1">P1</span><div class="task-text"><strong>Final Part 1 — Compulsory frames lần cuối</strong><div class="task-sub">Where you live + Work/Study — luyện tự nhiên như nói chuyện thật với người nước ngoài. Random 3 cue cards không chuẩn bị.</div></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0828"><div class="day-header" onclick="toggleCard('d-0828')"><div class="day-info"><div class="day-num">28</div><div class="day-meta"><span class="day-name">Thứ Năm</span><span class="day-date">28/08/2026</span></div></div><button class="done-btn" onclick="markDone('d-0828',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Mock Test #13 — Bản hoàn chỉnh cuối</strong><div class="task-sub">Full simulation nghiêm túc nhất. Ghi âm, tự chấm, ghi nhận band score dự đoán. So sánh với Mock Test #1 — đánh giá tiến bộ.</div></div></div>
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Ôn nhẹ — Consolidation</strong><div class="task-sub">Xem lại toàn bộ idea bank. Đọc lại 30 collocations quan trọng nhất. Không học thêm kiến thức mới.</div></div></div>
+        </div></div>
+
+        <div class="day-card" id="d-0829"><div class="day-header" onclick="toggleCard('d-0829')"><div class="day-info"><div class="day-num">29</div><div class="day-meta"><span class="day-name">Thứ Bảy</span><span class="day-date">29/08/2026</span></div></div><button class="done-btn" onclick="markDone('d-0829',event)">✓ Xong</button></div><div class="day-body">
+          <div class="task"><span class="task-badge badge-review">REV</span><div class="task-text"><strong>Light revision — Tâm lý thi + 🎯 KẾT THÚC PLAN</strong><div class="task-sub">Shadowing 20 phút. Luyện opening & closing phrases: "That's a great question...", "What I mean is...", "I'd say that on balance..." Nghỉ ngơi hoàn toàn sau đó — ngủ đủ giấc, giữ tâm lý thoải mái. Bạn đã hoàn thành toàn bộ: 62 cue cards · 32 Part 1 topics · 13+ mock tests. Good luck! 🍀</div></div></div>
+        </div></div>
+
+      </div>
+    </div>
+
+  </div><!-- end month aug -->
+
+</div><!-- end main -->
+
+<script>
+  function toggleCard(id) {}
+
+  function markDone(id, e) {
+    e.stopPropagation();
+    const card = document.getElementById(id);
+    card.classList.toggle('completed');
+    updateProgress();
+    saveState();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.day-card').length;
+    const done = document.querySelectorAll('.day-card.completed').length;
+    const pct = Math.round((done / all) * 100);
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = pct + '%';
+  }
+
+  function saveState() {
+    const completed = [];
+    document.querySelectorAll('.day-card.completed').forEach(c => completed.push(c.id));
+    try { localStorage.setItem('ielts_t3t5t7_2026', JSON.stringify(completed)); } catch(e) {}
+  }
+
+  function loadState() {
+    try {
+      const data = JSON.parse(localStorage.getItem('ielts_t3t5t7_2026') || '[]');
+      data.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('completed');
+      });
+    } catch(e) {}
+    updateProgress();
+  }
+
+  function filterMonth(month, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (month === 'all') {
+      document.querySelectorAll('.month-block').forEach(b => b.classList.remove('hidden'));
+    } else {
+      document.querySelectorAll('.month-block').forEach(b => b.classList.add('hidden'));
+      const map = { june: 'month-june', july: 'month-july', aug: 'month-aug' };
+      const target = document.getElementById(map[month]);
+      if (target) target.classList.remove('hidden');
+    }
+  }
+
+  loadState();
+</script>
+</body>
+</html>
+HTMLEOF
+echo "Done"
